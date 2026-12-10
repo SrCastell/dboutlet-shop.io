@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViralLab Free — Multiplicador de Vídeos TikTok Shop & Shopee</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .aspect-9-16 {
+      aspect-ratio: 9 / 16;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    @keyframes pulse-border {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(225, 29, 72, 0); }
+    }
+    .pulse-cta {
+      animation: pulse-border 2s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center text-white shadow-sm">
+          <i data-lucide="clapperboard" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-slate-900 text-lg tracking-tight">ViralLab</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">100% Grátis & Local</span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">Multiplicador de vídeos TikTok Shop & Shopee</p>
+        </div>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl" id="desktopNav">
+        <button data-tab="gerador" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 bg-white text-rose-600 shadow-sm">
+          <i data-lucide="layers" class="w-4 h-4"></i> Gerador
+        </button>
+        <button data-tab="roteiros" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i data-lucide="file-text" class="w-4 h-4"></i> Roteiros
+        </button>
+        <button data-tab="biblioteca" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i data-lucide="folder-heart" class="w-4 h-4"></i> Meus Clipes
+        </button>
+        <button data-tab="produtos" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i data-lucide="trending-up" class="w-4 h-4"></i> Produtos
+        </button>
+        <button data-tab="checkup" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i data-lucide="shield-check" class="w-4 h-4"></i> Checkup
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Abrir menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileNav" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-2 space-y-1">
+      <button data-tab="gerador" class="nav-btn-mobile w-full text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2 bg-rose-50 text-rose-600">
+        <i data-lucide="layers" class="w-4 h-4"></i> Gerador de Combinações
+      </button>
+      <button data-tab="roteiros" class="nav-btn-mobile w-full text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2 text-slate-600">
+        <i data-lucide="file-text" class="w-4 h-4"></i> Biblioteca de Roteiros
+      </button>
+      <button data-tab="biblioteca" class="nav-btn-mobile w-full text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2 text-slate-600">
+        <i data-lucide="folder-heart" class="w-4 h-4"></i> Meus Clipes Salvos
+      </button>
+      <button data-tab="produtos" class="nav-btn-mobile w-full text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2 text-slate-600">
+        <i data-lucide="trending-up" class="w-4 h-4"></i> Radar de Produtos
+      </button>
+      <button data-tab="checkup" class="nav-btn-mobile w-full text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2 text-slate-600">
+        <i data-lucide="shield-check" class="w-4 h-4"></i> Checkup de Diretrizes
+      </button>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== TAB 1: GERADOR ==================== -->
+    <section id="tab-gerador" class="tab-panel space-y-6">
+      <!-- Top Summary & Quick Demo -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+        <div>
+          <h1 class="text-xl font-bold text-slate-900">Multiplicador de Vídeos (Gancho × Corpo × CTA)</h1>
+          <p class="text-sm text-slate-600 mt-0.5">
+            Suba seus blocos de vídeo, renomeie para organizar e gere todas as combinações sem repetir conteúdo. Tudo processado <strong>100% no seu dispositivo</strong>.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="loadDemoClipsBtn" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-medium flex items-center gap-1.5 transition">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Carregar Exemplo (4×4×4 = 64)
+          </button>
+          <button id="clearAllClipsBtn" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-600 text-sm font-medium flex items-center gap-1.5 transition">
+            <i data-lucide="trash-2" class="w-4 h-4"></i> Limpar Tudo
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Name Prefix -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="tag" class="w-5 h-5 text-rose-500 shrink-0"></i>
+          <div>
+            <label for="productPrefix" class="text-sm font-semibold text-slate-800 block">Nome do Produto / Prefixo dos Arquivos</label>
+            <span class="text-xs text-slate-500">Usado para nomear automaticamente os vídeos finais exportados</span>
+          </div>
+        </div>
+        <input id="productPrefix" type="text" value="Produto_TikTokShop" placeholder="Ex: BrumaFix_RubyRose"
+          class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+      </div>
+
+      <!-- 3 Columns: Gancho, Corpo, CTA -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Column: Gancho -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-purple-500"></span>
+              <h2 class="font-bold text-slate-900">Gancho</h2>
+            </div>
+            <span id="count-gancho" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-50 text-purple-700">0 clips</span>
+          </div>
+          <label class="cursor-pointer border-2 border-dashed border-purple-200 hover:border-purple-400 bg-purple-50/40 hover:bg-purple-50 rounded-xl p-4 text-center transition mb-3 block">
+            <input type="file" accept="video/*" multiple class="hidden" data-block="gancho" onchange="handleFileUpload(event, 'gancho')" />
+            <i data-lucide="upload-cloud" class="w-6 h-6 text-purple-500 mx-auto mb-1"></i>
+            <span class="text-sm font-semibold text-purple-700 block">Enviar vídeos</span>
+            <span class="text-xs text-slate-500">MP4, MOV, WebM (3 a 4 recomendados)</span>
+          </label>
+          <div id="list-gancho" class="space-y-2 flex-1 max-h-80 overflow-y-auto custom-scroll pr-1"></div>
+        </div>
+
+        <!-- Column: Corpo / Desenvolvimento -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+              <h2 class="font-bold text-slate-900">Desenvolvimento (Corpo)</h2>
+            </div>
+            <span id="count-corpo" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">0 clips</span>
+          </div>
+          <label class="cursor-pointer border-2 border-dashed border-amber-200 hover:border-amber-400 bg-amber-50/40 hover:bg-amber-50 rounded-xl p-4 text-center transition mb-3 block">
+            <input type="file" accept="video/*" multiple class="hidden" data-block="corpo" onchange="handleFileUpload(event, 'corpo')" />
+            <i data-lucide="upload-cloud" class="w-6 h-6 text-amber-500 mx-auto mb-1"></i>
+            <span class="text-sm font-semibold text-amber-700 block">Enviar vídeos</span>
+            <span class="text-xs text-slate-500">MP4, MOV, WebM (benefícios/uso)</span>
+          </label>
+          <div id="list-corpo" class="space-y-2 flex-1 max-h-80 overflow-y-auto custom-scroll pr-1"></div>
+        </div>
+
+        <!-- Column: CTA -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-sky-500"></span>
+              <h2 class="font-bold text-slate-900">CTA (Chamada)</h2>
+            </div>
+            <span id="count-cta" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700">0 clips</span>
+          </div>
+          <label class="cursor-pointer border-2 border-dashed border-sky-200 hover:border-sky-400 bg-sky-50/40 hover:bg-sky-50 rounded-xl p-4 text-center transition mb-3 block">
+            <input type="file" accept="video/*" multiple class="hidden" data-block="cta" onchange="handleFileUpload(event, 'cta')" />
+            <i data-lucide="upload-cloud" class="w-6 h-6 text-sky-500 mx-auto mb-1"></i>
+            <span class="text-sm font-semibold text-sky-700 block">Enviar vídeos</span>
+            <span class="text-xs text-slate-500">MP4, MOV, WebM (clique no carrinho)</span>
+          </label>
+          <div id="list-cta" class="space-y-2 flex-1 max-h-80 overflow-y-auto custom-scroll pr-1"></div>
+        </div>
+      </div>
+
+      <!-- Ready to Generate Box -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 text-center shadow-sm">
+        <h3 class="text-lg font-bold text-slate-900">Pronto para gerar?</h3>
+        <p class="text-sm text-slate-600 max-w-xl mx-auto mt-1">
+          Você pode renomear os arquivos nos blocos acima para que os vídeos finais já saiam com o nome certo. Quando estiver pronto, clique abaixo.
+        </p>
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <button id="generateCombosBtn" onclick="generateCombinations()"
+            class="px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-md transition flex items-center gap-2 pulse-cta">
+            <i data-lucide="wand-2" class="w-4 h-4"></i>
+            <span id="generateBtnLabel">Gerar 0 Combinações</span>
+          </button>
+          <button id="exportFfmpegBtn" onclick="downloadFfmpegBatchScript()"
+            class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium text-sm transition flex items-center gap-2 hidden">
+            <i data-lucide="terminal" class="w-4 h-4 text-slate-600"></i> Baixar Script FFmpeg (Ultra-Rápido PC)
+          </button>
+        </div>
+      </div>
+
+      <!-- Generated Combinations Output -->
+      <div id="combosSection" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500"></i>
+              <span id="combosTitle">Combinações Geradas</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Clique em assistir para ver o preview 9:16 ou baixe individualmente / em pacote ZIP.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="downloadAllZipBtn" onclick="downloadAllAsZip()"
+              class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold flex items-center gap-2 transition">
+              <i data-lucide="archive" class="w-4 h-4"></i> Baixar Tudo (.ZIP)
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar for Rendering/Zipping -->
+        <div id="renderProgressBox" class="hidden bg-white rounded-2xl border border-rose-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between text-sm font-medium text-slate-700 mb-2">
+            <span id="renderProgressText">Renderizando vídeos localmente...</span>
+            <span id="renderProgressPct">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="renderProgressBar" class="h-full bg-rose-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Grid of Combinations -->
+        <div id="combosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ROTEIROS + GERADOR ==================== -->
+    <section id="tab-roteiros" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Gerador de Roteiros (Problema → Solução)</h2>
+            <p class="text-sm text-slate-600">Gere 4 Ganchos, 4 Desenvolvimentos e 4 CTAs prontos para gravar seus 64 vídeos em 10 minutos.</p>
+          </div>
+          <span class="text-xs font-medium px-3 py-1.5 rounded-full bg-purple-50 text-purple-700 self-start">Motor Gratuito + Teleprompter</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+          <div>
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Nome do Produto</label>
+            <input id="scriptProduct" type="text" placeholder="Ex: Bruma Fixadora Matte" value="Bruma Fixadora Matte"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Dor / Problema que resolve</label>
+            <input id="scriptPain" type="text" placeholder="Ex: maquiagem derretendo no calor" value="maquiagem derretendo no calor"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Principal Benefício</label>
+            <input id="scriptBenefit" type="text" placeholder="Ex: dura 12h intacta e hidrata" value="dura 12h intacta sem craquelar"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Nicho / Categoria</label>
+            <select id="scriptNiche" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-rose-500 focus:outline-none">
+              <option value="beleza">Beleza & Skincare</option>
+              <option value="casa">Casa & Cozinha</option>
+              <option value="tech">Eletrônicos & Gadgets</option>
+              <option value="moda">Moda & Acessórios</option>
+              <option value="saude">Saúde & Bem-estar</option>
+            </select>
+          </div>
+        </div>
+
+        <button onclick="generateScripts()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4"></i> Gerar 12 Blocos de Roteiro (4×4×4)
+        </button>
+      </div>
+
+      <div id="generatedScriptsResult" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== TAB 3: BIBLIOTECA DE CLIPES ==================== -->
+    <section id="tab-biblioteca" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Biblioteca de Clipes Reutilizáveis</h2>
+          <p class="text-sm text-slate-600">Salve seus melhores Ganchos, Corpos e CTAs localmente no navegador (IndexedDB) para reutilizar em segundos.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="libraryFilter" onchange="renderLibrary()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+            <option value="all">Todos os blocos</option>
+            <option value="gancho">Apenas Ganchos</option>
+            <option value="corpo">Apenas Corpos</option>
+            <option value="cta">Apenas CTAs</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="libraryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: PRODUTOS VIRAIS ==================== -->
+    <section id="tab-produtos" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Radar de Produtos Virais (TikTok Shop & Shopee)</h2>
+            <p class="text-sm text-slate-600">Cadastre produtos quentes que você está testando, acompanhe comissões e envie direto para o gerador de roteiros.</p>
+          </div>
+        </div>
+
+        <form onsubmit="addProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <input id="prodName" type="text" required placeholder="Nome do produto" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+          <input id="prodCategory" type="text" required placeholder="Categoria (ex: Beleza)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+          <input id="prodPrice" type="text" placeholder="Preço (ex: R$ 39,90)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+          <input id="prodCommission" type="text" placeholder="Comissão (ex: 15%)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+          <button type="submit" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">
+            + Salvar Produto
+          </button>
+        </form>
+      </div>
+
+      <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 5: CHECKUP DE DIRETRIZES ==================== -->
+    <section id="tab-checkup" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Checkup Automático de Diretrizes</h2>
+          <p class="text-sm text-slate-600">Evite bloqueios, shadowban ou perda de comissão verificando seus clipes, legenda e áudio antes de postar no TikTok Shop ou Shopee Vídeo.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <label class="text-sm font-semibold text-slate-800 block">Cole a legenda ou roteiro que você vai falar/escrever:</label>
+            <textarea id="checkupText" rows="5" placeholder="Ex: Gente, testei esse sérum que cura manchas em 2 dias! Link na bio ou WhatsApp..."
+              class="w-full p-3.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none"></textarea>
+            <div class="flex items-center gap-3">
+              <button onclick="runComplianceCheck()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition flex items-center gap-2">
+                <i data-lucide="scan-line" class="w-4 h-4"></i> Analisar Diretrizes Agora
+              </button>
+            </div>
+          </div>
+
+          <div id="checkupReport" class="bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-slate-800">Diagnóstico de Segurança</span>
+              <span id="checkupScoreBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">Aguardando análise</span>
+            </div>
+            <ul id="checkupList" class="space-y-2 text-sm text-slate-600">
+              <li class="flex items-start gap-2"><i data-lucide="info" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i> Cole seu texto e clique em "Analisar Diretrizes Agora". Os clipes enviados no Gerador também são verificados quanto à proporção 9:16 e duração.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 9:16 Video Preview Modal -->
+  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h4 id="previewModalTitle" class="font-bold text-slate-900 text-sm truncate max-w-[260px]">Preview 9:16</h4>
+          <span id="previewSegmentBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">Gancho</span>
+        </div>
+        <button onclick="closePreviewModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="bg-black flex items-center justify-center p-3">
+        <div class="w-full max-w-[270px] aspect-9-16 bg-slate-900 rounded-xl overflow-hidden relative flex items-center justify-center">
+          <video id="previewVideoPlayer" class="w-full h-full object-cover" playsinline controls></video>
+          <div id="previewSimulatedOverlay" class="hidden absolute inset-0 flex flex-col items-center justify-center text-white p-5 text-center bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900">
+            <span id="simPartLabel" class="text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-rose-600 font-bold mb-3">GANCHO</span>
+            <p id="simPartName" class="text-lg font-bold"></p>
+            <p class="text-xs text-slate-300 mt-2">Modo demonstração (suba vídeos reais no Gerador para ver seus clipes aqui)</p>
+          </div>
+        </div>
+      </div>
+      <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+        <span id="previewComboInfo" class="text-xs text-slate-500"></span>
+        <button id="previewDownloadBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center gap-1.5">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> Baixar Vídeo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename Clip Modal -->
+  <div id="renameModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200 space-y-4">
+      <h4 class="font-bold text-slate-900">Renomear Clipe</h4>
+      <input id="renameInput" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeRenameModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50">Cancelar</button>
+        <button onclick="confirmRename()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== STATE ====================
+    const state = {
+      clips: { gancho: [], corpo: [], cta: [] },
+      combinations: [],
+      products: [
+        { id: 'p1', name: 'Bruma Fixadora Matte', category: 'Beleza & Skincare', price: 'R$ 34,90', commission: '18%', status: 'Em alta' },
+        { id: 'p2', name: 'Mini Seladora Portátil USB', category: 'Casa & Cozinha', price: 'R$ 24,90', commission: '15%', status: 'Viral' },
+        { id: 'p3', name: 'Escova Alisadora 2 em 1', category: 'Beleza & Cabelo', price: 'R$ 59,90', commission: '14%', status: 'Validado' }
+      ],
+      renameTarget: null,
+      activePreviewIndex: null,
+      previewPlaylistStep: 0
+    };
+
+    // ==================== INDEXEDDB (LOCAL FREE STORAGE) ====================
+    let db = null;
+    function initDB() {
+      try {
+        const req = indexedDB.open('ViralLabFreeDB', 1);
+        req.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains('clips')) {
+            database.createObjectStore('clips', { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = (e) => {
+          db = e.target.result;
+          renderLibrary();
+        };
+      } catch (err) {
+        console.warn('IndexedDB unavailable', err);
+      }
+    }
+
+    function saveClipToDB(clip) {
+      if (!db || !clip.file) {
+        showToast('Clipes de demonstração não podem ser salvos na biblioteca.', 'info');
+        return;
+      }
+      try {
+        const tx = db.transaction('clips', 'readwrite');
+        tx.objectStore('clips').put({
+          id: clip.id,
+          name: clip.name,
+          block: clip.block,
+          duration: clip.duration,
+          size: clip.size,
+          file: clip.file,
+          savedAt: new Date().toISOString()
+        });
+        tx.oncomplete = () => {
+          showToast(`"${clip.name}" salvo em Meus Clipes!`, 'success');
+          renderLibrary();
+        };
+      } catch (err) {
+        showToast('Erro ao salvar no banco local.', 'error');
+      }
+    }
+
+    function deleteClipFromDB(id) {
+      if (!db) return;
+      try {
+        const tx = db.transaction('clips', 'readwrite');
+        tx.objectStore('clips').delete(id);
+        tx.oncomplete = () => {
+          showToast('Clipe removido da biblioteca.', 'info');
+          renderLibrary();
+        };
+      } catch (err) {}
+    }
+
+    function renderLibrary() {
+      const grid = document.getElementById('libraryGrid');
+      const filter = document.getElementById('libraryFilter').value;
+      if (!db) {
+        grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Salve clipes reais enviados no Gerador para reutilizá-los aqui a qualquer momento.</div>';
+        return;
+      }
+      try {
+        const tx = db.transaction('clips', 'readonly');
+        const req = tx.objectStore('clips').getAll();
+        req.onsuccess = () => {
+          const items = (req.result || []).filter(i => filter === 'all' || i.block === filter);
+          if (items.length === 0) {
+            grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Nenhum clipe salvo nesta categoria ainda. Envie vídeos no Gerador e clique no ícone de salvar.</div>';
+            return;
+          }
+          grid.innerHTML = items.map(item => `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-3 shadow-sm">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full ${badgeClass(item.block)}">${item.block}</span>
+                  <span class="text-xs text-slate-400">${formatDuration(item.duration)}</span>
+                </div>
+                <p class="font-semibold text-slate-900 text-sm truncate">${escapeHtml(item.name)}</p>
+                <p class="text-xs text-slate-500 mt-0.5">${formatBytes(item.size)}</p>
+              </div>
+              <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+                <button onclick="sendFromLibraryToGenerator('${item.id}')" class="flex-1 px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">
+                  + Usar no Gerador
+                </button>
+                <button onclick="deleteClipFromDB('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50" title="Excluir">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          `).join('');
+          lucide.createIcons();
+        };
+      } catch (err) {}
+    }
+
+    function sendFromLibraryToGenerator(id) {
+      if (!db) return;
+      const tx = db.transaction('clips', 'readonly');
+      tx.objectStore('clips').get(id).onsuccess = (e) => {
+        const item = e.target.result;
+        if (!item) return;
+        const url = URL.createObjectURL(item.file);
+        state.clips[item.block].push({
+          id: `${item.block}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          name: item.name,
+          block: item.block,
+          duration: item.duration,
+          size: item.size,
+          url,
+          file: item.file,
+          isDemo: false
+        });
+        renderClips(item.block);
+        switchTab('gerador');
+        showToast(`"${item.name}" adicionado ao bloco ${item.block.toUpperCase()}!`, 'success');
+      };
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 bg-white text-rose-600 shadow-sm'
+          : 'nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+      });
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'nav-btn-mobile w-full text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2 bg-rose-50 text-rose-600'
+          : 'nav-btn-mobile w-full text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2 text-slate-600';
+      });
+      document.getElementById('mobileNav').classList.add('hidden');
+    }
+
+    document.querySelectorAll('.nav-btn, .nav-btn-mobile').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileNav').classList.toggle('hidden');
+    });
+
+    // ==================== CLIP UPLOAD & MANAGEMENT ====================
+    async function handleFileUpload(event, block) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      for (const file of files) {
+        const url = URL.createObjectURL(file);
+        const meta = await readVideoMetadata(url);
+        const baseName = file.name.replace(/\.[^/.]+$/, '');
+        state.clips[block].push({
+          id: `${block}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          name: baseName,
+          block,
+          duration: meta.duration,
+          width: meta.width,
+          height: meta.height,
+          size: file.size,
+          url,
+          file,
+          isDemo: false
+        });
+      }
+      event.target.value = '';
+      renderClips(block);
+      showToast(`${files.length} vídeo(s) adicionado(s) em ${block.toUpperCase()}!`, 'success');
+    }
+
+    function readVideoMetadata(url) {
+      return new Promise((resolve) => {
+        const v = document.createElement('video');
+        v.preload = 'metadata';
+        v.onloadedmetadata = () => resolve({ duration: v.duration || 5, width: v.videoWidth || 1080, height: v.videoHeight || 1920 });
+        v.onerror = () => resolve({ duration: 5, width: 1080, height: 1920 });
+        v.src = url;
+      });
+    }
+
+    function renderClips(block) {
+      const container = document.getElementById(`list-${block}`);
+      const countEl = document.getElementById(`count-${block}`);
+      const clips = state.clips[block];
+      countEl.textContent = `${clips.length} clip${clips.length === 1 ? '' : 's'}`;
+
+      if (clips.length === 0) {
+        container.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">Nenhum clipe enviado</div>`;
+      } else {
+        container.innerHTML = clips.map((c, idx) => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-50 transition">
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-medium text-slate-800 truncate">${escapeHtml(c.name)}</p>
+              <p class="text-[11px] text-slate-500">${formatDuration(c.duration)} ${c.isDemo ? '• Demo' : '• ' + formatBytes(c.size)}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              ${!c.isDemo ? `<button onclick="saveClipById('${block}', '${c.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50" title="Salvar na biblioteca"><i data-lucide="bookmark" class="w-3.5 h-3.5"></i></button>` : ''}
+              <button onclick="openRenameModal('${block}', ${idx})" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70" title="Renomear">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+              </button>
+              <button onclick="removeClip('${block}', ${idx})" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50" title="Remover">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+      updateCombinationCount();
+      lucide.createIcons();
+    }
+
+    function saveClipById(block, id) {
+      const clip = state.clips[block].find(c => c.id === id);
+      if (clip) saveClipToDB(clip);
+    }
+
+    function removeClip(block, idx) {
+      const removed = state.clips[block].splice(idx, 1)[0];
+      if (removed && removed.url) URL.revokeObjectURL(removed.url);
+      renderClips(block);
+    }
+
+    function updateCombinationCount() {
+      const total = state.clips.gancho.length * state.clips.corpo.length * state.clips.cta.length;
+      const btn = document.getElementById('generateCombosBtn');
+      const label = document.getElementById('generateBtnLabel');
+      const ffmpegBtn = document.getElementById('exportFfmpegBtn');
+      label.textContent = `Gerar ${total} Combinaç${total === 1 ? 'ão' : 'ões'}`;
+      btn.disabled = total === 0;
+      if (total > 0 && state.clips.gancho.some(c => !c.isDemo)) {
+        ffmpegBtn.classList.remove('hidden');
+      } else {
+        ffmpegBtn.classList.add('hidden');
+      }
+    }
+
+    // ==================== DEMO CLIPS ====================
+    document.getElementById('loadDemoClipsBtn').addEventListener('click', () => {
+      state.clips.gancho = [1, 2, 3, 4].map(i => ({ id: `dg${i}`, name: `Gancho ${i}`, block: 'gancho', duration: 4, size: 0, isDemo: true }));
+      state.clips.corpo = [1, 2, 3, 4].map(i => ({ id: `dc${i}`, name: `Desenvolvimento ${i}`, block: 'corpo', duration: 12, size: 0, isDemo: true }));
+      state.clips.cta = [1, 2, 3, 4].map(i => ({ id: `dt${i}`, name: `CTA ${i}`, block: 'cta', duration: 4, size: 0, isDemo: true }));
+      renderClips('gancho');
+      renderClips('corpo');
+      renderClips('cta');
+      showToast('Exemplo 4×4×4 carregado! Clique em "Gerar 64 Combinações".', 'success');
+    });
+
+    document.getElementById('clearAllClipsBtn').addEventListener('click', () => {
+      ['gancho', 'corpo', 'cta'].forEach(b => {
+        state.clips[b].forEach(c => { if (c.url) URL.revokeObjectURL(c.url); });
+        state.clips[b] = [];
+        renderClips(b);
+      });
+      state.combinations = [];
+      document.getElementById('combosSection').classList.add('hidden');
+      showToast('Todos os blocos foram limpos.', 'info');
+    });
+
+    // ==================== RENAME MODAL ====================
+    function openRenameModal(block, idx) {
+      state.renameTarget = { block, idx };
+      const clip = state.clips[block][idx];
+      document.getElementById('renameInput').value = clip.name;
+      document.getElementById('renameModal').classList.remove('hidden');
+      document.getElementById('renameInput').focus();
+    }
+    function closeRenameModal() {
+      document.getElementById('renameModal').classList.add('hidden');
+      state.renameTarget = null;
+    }
+    function confirmRename() {
+      if (!state.renameTarget) return;
+      const val = document.getElementById('renameInput').value.trim();
+      if (val) {
+        state.clips[state.renameTarget.block][state.renameTarget.idx].name = val;
+        renderClips(state.renameTarget.block);
+      }
+      closeRenameModal();
+    }
+
+    // ==================== GENERATE COMBINATIONS ====================
+    function generateCombinations() {
+      const g = state.clips.gancho;
+      const c = state.clips.corpo;
+      const t = state.clips.cta;
+      if (!g.length || !c.length || !t.length) return;
+
+      const prefix = sanitizeFileName(document.getElementById('productPrefix').value.trim() || 'Video');
+      const combos = [];
+      let index = 1;
+
+      for (const gancho of g) {
+        for (const corpo of c) {
+          for (const cta of t) {
+            const totalDuration = (gancho.duration || 0) + (corpo.duration || 0) + (cta.duration || 0);
+            const filename = `${prefix}_${String(index).padStart(2, '0')}_${sanitizeFileName(gancho.name)}-${sanitizeFileName(corpo.name)}-${sanitizeFileName(cta.name)}`;
+            combos.push({
+              id: `combo_${index}`,
+              index,
+              filename,
+              gancho,
+              corpo,
+              cta,
+              totalDuration,
+              renderedBlob: null
+            });
+            index++;
+          }
+        }
+      }
+
+      state.combinations = combos;
+      renderCombinations();
+      document.getElementById('combosSection').classList.remove('hidden');
+      document.getElementById('combosSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(`${combos.length} combinações únicas geradas!`, 'success');
+    }
+
+    function renderCombinations() {
+      const grid = document.getElementById('combosGrid');
+      document.getElementById('combosTitle').textContent = `${state.combinations.length} Combinações Geradas`;
+
+      grid.innerHTML = state.combinations.map((combo, idx) => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 flex flex-col justify-between gap-3 shadow-sm hover:border-rose-300 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold text-slate-400">#${String(combo.index).padStart(2, '0')}</span>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${formatDuration(combo.totalDuration)}</span>
+            </div>
+            <p class="text-xs font-bold text-slate-900 truncate mb-2" title="${escapeHtml(combo.filename)}">${escapeHtml(combo.filename)}</p>
+            <div class="space-y-1 text-[11px]">
+              <div class="flex items-center gap-1.5 text-purple-700 bg-purple-50 px-2 py-1 rounded-lg truncate">
+                <span class="font-bold">G:</span> <span class="truncate">${escapeHtml(combo.gancho.name)}</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-amber-700 bg-amber-50 px-2 py-1 rounded-lg truncate">
+                <span class="font-bold">D:</span> <span class="truncate">${escapeHtml(combo.corpo.name)}</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-sky-700 bg-sky-50 px-2 py-1 rounded-lg truncate">
+                <span class="font-bold">C:</span> <span class="truncate">${escapeHtml(combo.cta.name)}</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+            <button onclick="openPreviewModal(${idx})" class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center justify-center gap-1 transition">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i> Assistir 9:16
+            </button>
+            <button onclick="downloadSingleCombo(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center justify-center gap-1 transition" title="Baixar vídeo">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== 9:16 PREVIEW PLAYER ====================
+    let simTimer = null;
+    function openPreviewModal(idx) {
+      state.activePreviewIndex = idx;
+      state.previewPlaylistStep = 0;
+      const combo = state.combinations[idx];
+      document.getElementById('previewModalTitle').textContent = combo.filename;
+      document.getElementById('previewComboInfo').textContent = `Duração total: ${formatDuration(combo.totalDuration)}`;
+      document.getElementById('previewDownloadBtn').onclick = () => downloadSingleCombo(idx);
+      document.getElementById('previewModal').classList.remove('hidden');
+      playPreviewStep(combo, 0);
+    }
+
+    function playPreviewStep(combo, step) {
+      clearTimeout(simTimer);
+      const parts = [
+        { label: 'Gancho', clip: combo.gancho, color: 'bg-purple-100 text-purple-700' },
+        { label: 'Desenvolvimento', clip: combo.corpo, color: 'bg-amber-100 text-amber-700' },
+        { label: 'CTA', clip: combo.cta, color: 'bg-sky-100 text-sky-700' }
+      ];
+      const current = parts[step];
+      const badge = document.getElementById('previewSegmentBadge');
+      badge.textContent = `${step + 1}/3 — ${current.label}: ${current.clip.name}`;
+      badge.className = `text-[11px] font-semibold px-2 py-0.5 rounded-full ${current.color}`;
+
+      const video = document.getElementById('previewVideoPlayer');
+      const sim = document.getElementById('previewSimulatedOverlay');
+
+      if (current.clip.isDemo || !current.clip.url) {
+        video.classList.add('hidden');
+        sim.classList.remove('hidden');
+        document.getElementById('simPartLabel').textContent = current.label;
+        document.getElementById('simPartName').textContent = current.clip.name;
+        simTimer = setTimeout(() => {
+          playPreviewStep(combo, (step + 1) % 3);
+        }, 1800);
+      } else {
+        sim.classList.add('hidden');
+        video.classList.remove('hidden');
+        video.src = current.clip.url;
+        video.play().catch(() => {});
+        video.onended = () => {
+          playPreviewStep(combo, (step + 1) % 3);
+        };
+      }
+    }
+
+    function closePreviewModal() {
+      clearTimeout(simTimer);
+      const video = document.getElementById('previewVideoPlayer');
+      video.pause();
+      video.src = '';
+      document.getElementById('previewModal').classList.add('hidden');
+    }
+
+    // ==================== CLIENT-SIDE VIDEO CONCATENATION (100% FREE) ====================
+    async function renderCombinationToBlob(combo) {
+      if (combo.renderedBlob) return combo.renderedBlob;
+
+      const clips = [combo.gancho, combo.corpo, combo.cta];
+      if (clips.some(c => c.isDemo || !c.url)) {
+        return new Blob([`Demo combination: ${combo.filename}`], { type: 'text/plain' });
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 720;
+      canvas.height = 1280;
+      const ctx = canvas.getContext('2d');
+
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const dest = audioCtx.createMediaStreamDestination();
+      const canvasStream = canvas.captureStream(30);
+      const combinedStream = new MediaStream([
+        ...canvasStream.getVideoTracks(),
+        ...dest.stream.getAudioTracks()
+      ]);
+
+      const mimeType = MediaRecorder.isTypeSupported('video/mp4')
+        ? 'video/mp4'
+        : (MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? 'video/webm;codecs=vp9,opus' : 'video/webm');
+
+      const recorder = new MediaRecorder(combinedStream, { mimeType, videoBitsPerSecond: 3500000 });
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+
+      const recordingDone = new Promise(resolve => {
+        recorder.onstop = () => {
+          audioCtx.close().catch(() => {});
+          resolve(new Blob(chunks, { type: mimeType }));
+        };
+      });
+
+      recorder.start(200);
+
+      for (const clip of clips) {
+        await playClipIntoCanvas(clip.url, canvas, ctx, audioCtx, dest);
+      }
+
+      recorder.stop();
+      const blob = await recordingDone;
+      combo.renderedBlob = blob;
+      return blob;
+    }
+
+    function playClipIntoCanvas(url, canvas, ctx, audioCtx, dest) {
+      return new Promise((resolve) => {
+        const v = document.createElement('video');
+        v.src = url;
+        v.crossOrigin = 'anonymous';
+        v.playsInline = true;
+
+        let source = null;
+        try {
+          source = audioCtx.createMediaElementSource(v);
+          source.connect(dest);
+        } catch (e) {}
+
+        let animId = null;
+        const draw = () => {
+          if (v.paused || v.ended) return;
+          const scale = Math.max(canvas.width / (v.videoWidth || 720), canvas.height / (v.videoHeight || 1280));
+          const w = (v.videoWidth || 720) * scale;
+          const h = (v.videoHeight || 1280) * scale;
+          ctx.fillStyle = '#000';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(v, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+          animId = requestAnimationFrame(draw);
+        };
+
+        v.onplay = () => draw();
+        v.onended = () => {
+          cancelAnimationFrame(animId);
+          resolve();
+        };
+        v.onerror = () => {
+          cancelAnimationFrame(animId);
+          resolve();
+        };
+        v.play().catch(() => resolve());
+      });
+    }
+
+    async function downloadSingleCombo(idx) {
+      const combo = state.combinations[idx];
+      if (combo.gancho.isDemo) {
+        showToast('No modo demonstração não há vídeo real. Suba seus clipes MP4/MOV para baixar o vídeo concatenado!', 'info');
+        return;
+      }
+      showToast(`Renderizando ${combo.filename}... aguarde`, 'info');
+      const blob = await renderCombinationToBlob(combo);
+      const ext = blob.type.includes('mp4') ? 'mp4' : 'webm';
+      triggerDownload(blob, `${combo.filename}.${ext}`);
+      showToast(`Download concluído: ${combo.filename}.${ext}`, 'success');
+    }
+
+    async function downloadAllAsZip() {
+      if (!state.combinations.length) return;
+      if (state.combinations[0].gancho.isDemo) {
+        showToast('Suba vídeos reais nos blocos acima para gerar o pacote .ZIP com os vídeos finais!', 'info');
+        return;
+      }
+
+      const box = document.getElementById('renderProgressBox');
+      const bar = document.getElementById('renderProgressBar');
+      const pct = document.getElementById('renderProgressPct');
+      const txt = document.getElementById('renderProgressText');
+      box.classList.remove('hidden');
+
+      const zip = new JSZip();
+      const total = state.combinations.length;
+
+      for (let i = 0; i < total; i++) {
+        const combo = state.combinations[i];
+        txt.textContent = `Renderizando vídeo ${i + 1} de ${total}: ${combo.filename}`;
+        const p = Math.round(((i + 1) / total) * 100);
+        bar.style.width = `${p}%`;
+        pct.textContent = `${p}%`;
+
+        const blob = await renderCombinationToBlob(combo);
+        const ext = blob.type.includes('mp4') ? 'mp4' : 'webm';
+        zip.file(`${combo.filename}.${ext}`, blob);
+      }
+
+      txt.textContent = 'Compactando arquivo .ZIP...';
+      const zipBlob = await zip.generateAsync({ type: 'blob' });
+      const prefix = sanitizeFileName(document.getElementById('productPrefix').value.trim() || 'ViralLab');
+      triggerDownload(zipBlob, `${prefix}_${total}_videos.zip`);
+      box.classList.add('hidden');
+      showToast(`Pacote .ZIP com ${total} vídeos baixado!`, 'success');
+    }
+
+    function downloadFfmpegBatchScript() {
+      if (!state.combinations.length) {
+        generateCombinations();
+      }
+      const lines = ['#!/bin/bash', '# Execute na pasta onde estao seus clipes originais para juntar sem perda de qualidade (0 re-encode)', 'mkdir -p saida_virallab'];
+      state.combinations.forEach((c) => {
+        const gFile = c.gancho.file ? c.gancho.file.name : `${c.gancho.name}.mp4`;
+        const dFile = c.corpo.file ? c.corpo.file.name : `${c.corpo.name}.mp4`;
+        const tFile = c.cta.file ? c.cta.file.name : `${c.cta.name}.mp4`;
+        lines.push(`printf "file '%s'\\nfile '%s'\\nfile '%s'\\n" "${gFile}" "${dFile}" "${tFile}" > lista_tmp.txt`);
+        lines.push(`ffmpeg -y -f concat -safe 0 -i lista_tmp.txt -c copy "saida_virallab/${c.filename}.mp4"`);
+      });
+      lines.push('rm -f lista_tmp.txt', 'echo "Concluido!"');
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+      triggerDownload(blob, 'gerar_combinacoes_ffmpeg.sh');
+      showToast('Script FFmpeg baixado! Rode no PC para juntar em segundos.', 'success');
+    }
+
+    // ==================== TAB 2: SCRIPTS GENERATOR ====================
+    function generateScripts() {
+      const prod = document.getElementById('scriptProduct').value.trim() || 'esse produto';
+      const pain = document.getElementById('scriptPain').value.trim() || 'perder tempo e dinheiro';
+      const benefit = document.getElementById('scriptBenefit').value.trim() || 'resultado rápido no dia a dia';
+
+      const ganchos = [
+        `Se você ainda sofre com ${pain}, para tudo e olha o que eu descobri!`,
+        `Eu testei o famoso ${prod} pra ver se realmente resolve ${pain}.`,
+        `Ninguém te conta isso, mas existe um jeito muito mais fácil de acabar com ${pain}.`,
+        `3 motivos pelos quais o ${prod} virou meu item favorito da semana!`
+      ];
+      const corpos = [
+        `Olha só na prática: o ${prod} foi feito exatamente para quem precisa de ${benefit}, sem complicação.`,
+        `O diferencial dele é que você aplica em segundos e já sente ${benefit} logo no primeiro uso.`,
+        `Antes eu gastava muito tentando resolver ${pain}, até perceber que o ${prod} entrega ${benefit} pagando bem menos.`,
+        `Testei durante vários dias e o que mais impressionou foi como ele garante ${benefit} mesmo na correria.`
+      ];
+      const ctas = [
+        `Clica na sacolinha laranja aqui embaixo antes que o estoque promocional acabe!`,
+        `Se ainda estiver com desconto no carrinho aqui do vídeo, já garante o seu agora.`,
+        `Vou deixar o link oficial fixado aqui no carrinho, corre lá pra conferir o preço de hoje!`,
+        `Salva esse vídeo e clica no carrinho aqui embaixo para garantir o seu com frete grátis.`
+      ];
+
+      const container = document.getElementById('generatedScriptsResult');
+      container.innerHTML = [
+        renderScriptColumn('4 Ganchos (0-4s)', ganchos, 'purple'),
+        renderScriptColumn('4 Desenvolvimentos (5-18s)', corpos, 'amber'),
+        renderScriptColumn('4 CTAs (19-24s)', ctas, 'sky')
+      ].join('');
+      lucide.createIcons();
+      showToast('12 blocos de roteiro gerados! Grave em sequência.', 'success');
+    }
+
+    function renderScriptColumn(title, items, color) {
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 shadow-sm">
+          <h3 class="font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-${color}-500"></span> ${title}
+          </h3>
+          <div class="space-y-2.5">
+            ${items.map((text, i) => `
+              <div class="p-3 rounded-xl bg-${color}-50/50 border border-${color}-100 text-sm text-slate-800 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold uppercase text-${color}-700">Opção ${i + 1}</span>
+                  <button onclick="copyText('${escapeAttr(text)}')" class="text-xs text-slate-500 hover:text-slate-900 flex items-center gap-1">
+                    <i data-lucide="copy" class="w-3 h-3"></i> Copiar
+                  </button>
+                </div>
+                <p class="leading-relaxed">${escapeHtml(text)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== TAB 4: PRODUCTS ====================
+    function loadSavedProducts() {
+      try {
+        const raw = localStorage.getItem('virallab_products');
+        if (raw) state.products = JSON.parse(raw);
+      } catch (e) {}
+    }
+
+    function saveProducts() {
+      try {
+        localStorage.setItem('virallab_products', JSON.stringify(state.products));
+      } catch (e) {}
+    }
+
+    function addProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById('prodName').value.trim();
+      const category = document.getElementById('prodCategory').value.trim();
+      const price = document.getElementById('prodPrice').value.trim() || 'A definir';
+      const commission = document.getElementById('prodCommission').value.trim() || '10%';
+      state.products.unshift({ id: `p_${Date.now()}`, name, category, price, commission, status: 'Novo' });
+      saveProducts();
+      renderProducts();
+      e.target.reset();
+      showToast(`Produto "${name}" adicionado ao radar!`, 'success');
+    }
+
+    function deleteProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      saveProducts();
+      renderProducts();
+    }
+
+    function useProductInScript(name) {
+      document.getElementById('scriptProduct').value = name;
+      document.getElementById('productPrefix').value = sanitizeFileName(name);
+      switchTab('roteiros');
+      generateScripts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = state.products.map(p => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-3 shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">${escapeHtml(p.category)}</span>
+              <span class="text-xs font-bold text-emerald-600">${escapeHtml(p.commission)} com.</span>
+            </div>
+            <h3 class="font-bold text-slate-900">${escapeHtml(p.name)}</h3>
+            <p class="text-sm text-slate-500 mt-0.5">Preço médio: ${escapeHtml(p.price)}</p>
+          </div>
+          <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
+            <button onclick="useProductInScript('${escapeAttr(p.name)}')" class="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+              Gerar Roteiros
+            </button>
+            <button onclick="deleteProduct('${p.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== TAB 5: COMPLIANCE CHECKUP ====================
+    function runComplianceCheck() {
+      const text = (document.getElementById('checkupText').value || '').toLowerCase();
+      const issues = [];
+      let score = 100;
+
+      const bannedTerms = [
+        { term: 'cura', msg: 'Evite promessas médicas absolutas como "cura" (risco de remoção no TikTok Shop).' },
+        { term: 'garantido', msg: 'Evite "garantido" ou "100% eficaz" — use "me ajudou muito" ou "testei na prática".' },
+        { term: 'whatsapp', msg: 'Não direcione para WhatsApp/links externos no TikTok Shop; direcione sempre para a sacola/carrinho.' },
+        { term: 'link na bio', msg: 'No TikTok Shop, prefira "clique no carrinho laranja" em vez de "link na bio" para não perder alcance.' },
+        { term: 'emagrece', msg: 'Alegações de emagrecimento rápido sofrem restrição severa de diretrizes.' },
+        { term: 'milagre', msg: 'Termos sensacionalistas ("milagre") reduzem entrega e podem gerar aviso de conteúdo enganoso.' }
+      ];
+
+      bannedTerms.forEach(rule => {
+        if (text.includes(rule.term)) {
+          score -= 18;
+          issues.push({ ok: false, text: rule.msg });
+        }
+      });
+
+      if (!text.trim()) {
+        issues.push({ ok: false, text: 'Nenhum texto/roteiro informado para análise.' });
+        score -= 20;
+      } else if (issues.length === 0) {
+        issues.push({ ok: true, text: 'Texto/roteiro livre de termos de alto risco para TikTok Shop e Shopee.' });
+      }
+
+      const allClips = [...state.clips.gancho, ...state.clips.corpo, ...state.clips.cta].filter(c => !c.isDemo);
+      if (allClips.length > 0) {
+        const nonVertical = allClips.filter(c => c.width && c.height && c.width > c.height);
+        if (nonVertical.length > 0) {
+          score -= 15;
+          issues.push({ ok: false, text: `${nonVertical.length} clipe(s) não estão em formato vertical 9:16.` });
+        } else {
+          issues.push({ ok: true, text: `Todos os ${allClips.length} clipes enviados estão em proporção vertical 9:16.` });
+        }
+      } else {
+        issues.push({ ok: true, text: 'Dica: suba clipes verticais (9:16) entre 15s e 45s totais para máxima retenção.' });
+      }
+
+      score = Math.max(0, score);
+      const badge = document.getElementById('checkupScoreBadge');
+      badge.textContent = `Score: ${score}/100`;
+      badge.className = score >= 80
+        ? 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700'
+        : (score >= 50 ? 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700' : 'text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700');
+
+      document.getElementById('checkupList').innerHTML = issues.map(i => `
+        <li class="flex items-start gap-2 ${i.ok ? 'text-emerald-700' : 'text-rose-700'}">
+          <i data-lucide="${i.ok ? 'check-circle-2' : 'alert-triangle'}" class="w-4 h-4 shrink-0 mt-0.5"></i>
+          <span>${escapeHtml(i.text)}</span>
+        </li>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== HELPERS ====================
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copiado!', 'success')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Copiado!', 'success');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-900 text-white'
+      };
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-sm font-medium shadow-lg transition transform translate-y-0 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    function formatDuration(sec) {
+      const s = Math.round(sec || 0);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${String(r).padStart(2, '0')}`;
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return '0 KB';
+      const mb = bytes / (1024 * 1024);
+      return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
+    }
+
+    function sanitizeFileName(str) {
+      return (str || 'clip').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '');
+    }
+
+    function badgeClass(block) {
+      if (block === 'gancho') return 'bg-purple-100 text-purple-700';
+      if (block === 'corpo') return 'bg-amber-100 text-amber-700';
+      return 'bg-sky-100 text-sky-700';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    // ==================== INIT ====================
+    loadSavedProducts();
+    renderClips('gancho');
+    renderClips('corpo');
+    renderClips('cta');
+    renderProducts();
+    generateScripts();
+    initDB();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "ViralLab Free - Multiplicador de Vídeos",
+  "short_name": "ViralLab Free",
+  "description": "Multiplicador de vídeos TikTok Shop e Shopee (Gancho x Corpo x CTA) 100% gratuito e local.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#e11d48",
+  "icons": []
+}
